@@ -21,6 +21,8 @@ var I = {
   basura: html`<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path>`,
   mas: html`<path d="M12 5v14M5 12h14"></path>`,
   mira: html`<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>`,
+  ojo: html`<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>`,
+  ojoNo: html`<path d="M3 3l18 18"></path><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>`,
   arriba: html`<path d="M6 15l6-6 6 6"></path>`,
   abajo: html`<path d="M6 9l6 6 6-6"></path>`,
   info: html`<circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path>`,
@@ -120,13 +122,21 @@ class MapaReal extends preact.Component {
 }
 
 // ---------- Piezas de formulario ----------
-function Campo(p) {
-  var cls = 'input' + (p.error ? ' mal' : (p.bien ? ' bien' : ''));
-  return html`<label class="campo">${p.label}
-    <input class=${cls} type=${p.type || 'text'} value=${p.value} placeholder=${p.ph || ''} maxlength=${p.max || 80} list=${p.list}
-      onInput=${p.onInput} onBlur=${p.onBlur} autocomplete="off" style=${p.estilo || ''} />
+// Campo de texto. Si es de contraseña, tiene un ojito para mostrar u ocultar lo que se escribió.
+class Campo extends preact.Component {
+  render(p, st) {
+    var self = this, clave = p.type === 'password';
+    var cls = 'input' + (p.error ? ' mal' : (p.bien ? ' bien' : ''));
+    var tipo = clave && st.ver ? 'text' : (p.type || 'text');
+    var input = html`<input class=${cls} type=${tipo} value=${p.value} placeholder=${p.ph || ''} maxlength=${p.max || 80} list=${p.list}
+      onInput=${p.onInput} onBlur=${p.onBlur} autocomplete="off" style=${(clave ? 'padding-right:52px;' : '') + (p.estilo || '')} />`;
+    return html`<label class="campo">${p.label}
+    ${clave ? html`<div style="position:relative">${input}
+      <button type="button" class="ojito" aria-label=${st.ver ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed=${!!st.ver}
+        onClick=${function (e) { e.preventDefault(); self.setState({ ver: !st.ver }); }}><${Ico} s="22">${st.ver ? I.ojoNo : I.ojo}</${Ico}></button></div>` : input}
     ${p.error ? html`<span class="error">${p.error}</span>` : (p.okMsg ? html`<span class="ok">${p.okMsg}</span>` : (p.ayuda ? html`<span class="ayuda">${p.ayuda}</span>` : null))}
   </label>`;
+  }
 }
 
 function Encabezado(p) {
