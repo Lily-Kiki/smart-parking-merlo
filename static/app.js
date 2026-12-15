@@ -236,7 +236,12 @@ class App extends preact.Component {
         self.aviso(h.motivo, (h.cantidad > 0 ? 'Sumaste ' + h.cantidad : 'Se restaron ' + (-h.cantidad)) + ' puntos', h.cantidad > 0);
       }
       self.setState({ usuario: u });
-    }).catch(function () {});
+    }).catch(function (err) { if (err.status === 401) self.sesionVencida(); });
+  }
+  // La sesión dejó de valer (por ejemplo, el servidor se reinició y se borraron las sesiones): volver a ingresar
+  sesionVencida() {
+    this.salir();
+    this.setState({ screen: 'login', logSrv: { general: 'Tu sesión se cerró. Volvé a ingresar.' } });
   }
   cargarPendientes(tk) { var self = this; api('/api/inspector/reportes', 'GET', null, tk || this.state.token).then(function (p) { self.setState({ pendientes: p }); }).catch(function () {}); }
   aviso(titulo, sub, ok) { this.setState({ toast: { t: titulo, s: sub, ok: ok !== false, hasta: Date.now() + 3800 } }); }
@@ -318,7 +323,7 @@ class App extends preact.Component {
   // ---------- Acciones del mapa ----------
   accion(ruta, cuerpo, ok, metodo) {
     var self = this;
-    return api(ruta, metodo || 'POST', cuerpo, this.state.token).then(ok).catch(function (err) { self.aviso('No se pudo', err.mensaje, false); });
+    return api(ruta, metodo || 'POST', cuerpo, this.state.token).then(ok).catch(function (err) { if (err.status === 401) self.sesionVencida(); else self.aviso('No se pudo', err.mensaje, false); });
   }
 
   calles() {
