@@ -1,0 +1,51 @@
+{
+  "Auto": {
+    "Audi": ["A1", "A3", "A4", "Q2", "Q3", "Q5"],
+    "BMW": ["Serie 1", "Serie 3", "X1", "X3"],
+    "Chery": ["QQ", "Tiggo 2", "Tiggo 3", "Tiggo 4", "Tiggo 7"],
+    "Chevrolet": ["Agile", "Aveo", "Celta", "Classic", "Cobalt", "Corsa", "Cruze", "Equinox", "Onix", "Prisma", "Sonic", "Spin", "Tracker"],
+    "Citroën": ["Berlingo", "C-Elysée", "C3", "C3 Aircross", "C4", "C4 Cactus", "C4 Lounge", "Xsara Picasso"],
+    "Fiat": ["500", "Argo", "Cronos", "Fastback", "Grand Siena", "Idea", "Mobi", "Palio", "Pulse", "Punto", "Siena", "Uno"],
+    "Ford": ["Bronco Sport", "Ecosport", "Escort", "Fiesta", "Focus", "Ka", "Kuga", "Mondeo", "Territory"],
+    "Honda": ["City", "Civic", "CR-V", "Fit", "HR-V", "WR-V"],
+    "Hyundai": ["Creta", "Elantra", "HB20", "i10", "Tucson"],
+    "Jeep": ["Commander", "Compass", "Renegade"],
+    "Kia": ["Cerato", "Picanto", "Rio", "Seltos", "Sportage"],
+    "Mercedes-Benz": ["Clase A", "Clase C", "GLA"],
+    "Nissan": ["Kicks", "March", "Note", "Sentra", "Tiida", "Versa"],
+    "Peugeot": ["2008", "206", "207", "208", "3008", "307", "308", "405", "408", "504", "Partner"],
+    "Renault": ["9", "12", "19", "Captur", "Clio", "Duster", "Fluence", "Kangoo", "Kwid", "Logan", "Megane", "Sandero", "Stepway", "Symbol"],
+    "Suzuki": ["Fun", "Swift", "Vitara"],
+    "Toyota": ["Corolla", "Corolla Cross", "Etios", "RAV4", "SW4", "Yaris"],
+    "Volkswagen": ["Bora", "Fox", "Gol", "Gol Trend", "Golf", "Nivus", "Polo", "Suran", "T-Cross", "Taos", "Tiguan", "Up", "Vento", "Virtus", "Voyage"]
+  },
+  "Camioneta": {
+    "Chevrolet": ["Montana", "S10", "Silverado"],
+    "Citroën": ["Berlingo", "Jumper", "Jumpy"],
+    "Fiat": ["Ducato", "Fiorino", "Strada", "Titano", "Toro"],
+    "Ford": ["F-100", "F-150", "Maverick", "Ranger", "Transit"],
+    "Mercedes-Benz": ["Sprinter", "Vito"],
+    "Mitsubishi": ["L200"],
+    "Nissan": ["Frontier", "NP300"],
+    "Peugeot": ["Boxer", "Expert", "Landtrek", "Partner"],
+    "RAM": ["1500", "2500", "Rampage"],
+    "Renault": ["Alaskan", "Kangoo", "Master", "Oroch"],
+    "Toyota": ["Hiace", "Hilux", "SW4"],
+    "Volkswagen": ["Amarok", "Saveiro"]
+  },
+  "Moto": {
+    "Bajaj": ["Boxer", "Dominar 400", "Rouser 135", "Rouser NS 200"],
+    "Benelli": ["302S", "TNT 15"],
+    "Beta": ["Motard", "Tempo 110"],
+    "Corven": ["Energy 110", "Hunter 150", "Mirage", "Triax 150"],
+    "Gilera": ["Macho", "Sahel", "Smash", "VC 150"],
+    "Honda": ["Biz", "CB 190R", "CB 250 Twister", "CG Titan", "Elite", "Navi", "Wave", "XR 150L", "XR 250 Tornado"],
+    "Kawasaki": ["Ninja 400", "Versys 300", "Z400"],
+    "Keller": ["Miracle", "Stratus"],
+    "KTM": ["Duke 200", "Duke 390"],
+    "Motomel": ["Blitz 110", "CG 150", "Dakar 200", "S2 150", "Skua 150", "Skua 250", "Strato"],
+    "Suzuki": ["AX 100", "Gixxer", "GN 125"],
+    "Yamaha": ["Crypton", "FZ", "FZ 25", "MT-03", "R15", "XTZ 125", "XTZ 250", "YBR 125"],
+    "Zanella": ["Patagonian Eagle", "RX 150", "Styler", "ZB 110", "ZR 150"]
+  }
+}
